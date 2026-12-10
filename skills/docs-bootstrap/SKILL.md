@@ -1,6 +1,6 @@
 ---
 name: docs-bootstrap
-description: Set up docs-kit in a project (docs/ skeleton, site.yaml, generated CLI reference, docs workflow, Renovate), prove it with a local build, and open a PR. Use when asked to bootstrap docs, set up a docs site, or add docs-kit to this project, or to close a docs-audit gap with fix-by docs-bootstrap.
+description: Set up docs-kit in a project (docs/ skeleton, site.yaml, generated CLI reference, docs workflow, Renovate), prove it with a local build, and open a PR that docs-write can extend with pages. Use when asked to bootstrap docs, set up a docs site, or add docs-kit to this project, or to close a docs-audit gap with fix-by docs-bootstrap.
 ---
 
 # docs-bootstrap
@@ -132,6 +132,6 @@ Commit in small steps, Conventional Commits unless the project says otherwise: s
 - **What / Why**: files added, the pinned `REF`.
 - **Owner review**: every guessed `site.yaml` value; a SHA pin to replace with a tag.
 - **Owner step**: enable GitHub Pages with source GitHub Actions (Settings → Pages → Build and deployment → Source), or `gh api --method POST repos/<owner>/<repo>/pages -f build_type=workflow`. Until then the deploy job on the default branch fails. Leave repository settings to the owner.
-- `Closes #<n>` when the bootstrap gap has an `issue`.
+- The `Closes` or `Refs` line the [`issue` field](../docs-audit/report-format.md#structure) prescribes, when the bootstrap gap has an `issue`.
 
-Reply with the PR URL, the guessed values, and the owner step.
+While this PR is open, docs-write adds the commits of the page gaps that depend on the bootstrap gap to this branch and PR. Reply with the PR URL, the guessed values, the owner step, and, when such gaps are open, that running docs-write next puts them into this PR.

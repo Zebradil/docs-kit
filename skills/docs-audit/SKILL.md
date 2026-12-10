@@ -1,6 +1,6 @@
 ---
 name: docs-audit
-description: Audit a project's docs against the docs-kit content contract and write a gap report to docs/.audit.md. Use when asked to audit docs, find which docs are missing or stale, check README drift, or produce a docs gap report; files one GitHub issue per gap on request.
+description: Audit a project's docs against the docs-kit content contract and write a gap report to docs/.audit.md. Use when asked to audit docs, find which docs are missing or stale, check README drift, or produce a docs gap report; files one GitHub issue for the report on request.
 ---
 
 # docs-audit
@@ -55,10 +55,12 @@ Reply with the report path and the summary line.
 
 ## File issues (only when the user asks)
 
-One issue per `open` gap. Read the triage label vocabulary from `docs/agents/triage-labels.md` when present; otherwise use `ready-for-agent` and `needs-triage`. Skip a gap whose title already matches an open issue (`gh issue list --search "<title> in:title"`).
+One issue for the whole report. Body: the summary line, then every `open` and `partial` gap section, in report order. Read the triage label vocabulary from `docs/agents/triage-labels.md` when present; otherwise use `ready-for-agent` and `needs-triage`.
 
 ```sh
-gh issue create --title "docs: <gap title>" --label <label> --body-file <gap section as a file>
+gh issue create --title "docs: audit gaps" --label <label> --body-file <body file>
 ```
 
-Label `ready-for-agent` when `fix-by` is `docs-write`, `docs-bootstrap`, or `refgen` and no evidence is `unverified:`; `needs-triage` otherwise. Record each issue number in its gap as `- issue: #<n>`.
+When a gap of the previous report names an `issue` that is still open, update that issue instead: `gh issue edit <n> --body-file <body file>` and its label.
+
+Label `ready-for-agent` when every gap in the body has `fix-by` `docs-write`, `docs-bootstrap`, or `refgen` and no evidence is `unverified:`; `needs-triage` otherwise. Record the issue number in every gap of the body as `- issue: #<n>`.

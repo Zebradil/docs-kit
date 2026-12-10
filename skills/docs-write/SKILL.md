@@ -5,7 +5,7 @@ description: Write docs pages and fix README passages to close the ready gaps fr
 
 # docs-write
 
-Close the ready gaps from `docs/.audit.md` in the consuming project (the current repository): for each gap, write or extend its `target`, update the gap, and commit; then open one PR for the whole run. One commit per gap lets the reviewer read the PR commit by commit. The report format, field meanings included, is [../docs-audit/report-format.md](../docs-audit/report-format.md).
+Close the ready gaps from `docs/.audit.md` in the consuming project (the current repository): for each gap, write or extend its `target`, update the gap, and commit; then open one PR for the whole run, or add to the open bootstrap PR. One commit per gap lets the reviewer read the PR commit by commit. The report format, field meanings included, is [../docs-audit/report-format.md](../docs-audit/report-format.md).
 
 The page is **grounded**: every statement of behavior, default, flag, path, or number traces to a source read this run (code, tests, help output, existing docs, ADRs). A claim with no source, or a command you could not run, goes in an aside, never into plain prose:
 
@@ -30,7 +30,12 @@ Nothing qualifies: say what blocks the candidates (e.g. every page gap `depends-
 
 A `partial` gap: its `resolution` says what is left; that is its scope in this run.
 
-Work in one git worktree on one feature branch for the whole run. Follow the project's `AGENTS.md`/`CLAUDE.md` for worktree location and branch naming; default branch name `docs/write-<yyyymmdd>`. Then run steps 2 to 5 for each gap in order; a gap is done when its commit exists.
+Work in one git worktree on one feature branch for the whole run:
+
+- **Bootstrap PR open**: a taken gap `depends-on` a gap whose `resolution` names a branch with an open PR (`gh pr list --head <branch> --state open`). Use that branch, in its existing worktree when it has one; its PR is this run's PR.
+- **Otherwise**: a new branch from the default branch. Follow the project's `AGENTS.md`/`CLAUDE.md` for worktree location and branch naming; default branch name `docs/write-<yyyymmdd>`.
+
+Then run steps 2 to 5 for each gap in order; a gap is done when its commit exists.
 
 ## 2. Read the sources
 
@@ -73,6 +78,6 @@ One commit per gap, holding that gap's changes only, Conventional Commits unless
 
 ## 6. Ship
 
-After the last gap's commit, push and open one PR with `gh pr create`. Body: one section per gap, in commit order, headed `G<n>: <title>`, with what the change covers, its sources, what is Unverified and why, and code-versus-docs disagreements; then one `Closes #<n>` line per gap with an `issue`.
+After the last gap's commit, push. New branch: open one PR with `gh pr create`. Bootstrap PR: append to its body with `gh pr edit <n> --body-file`. Sections: one per gap, in commit order, headed `G<n>: <title>`, with what the change covers, its sources, what is Unverified and why, and code-versus-docs disagreements. End the body with the `Closes` or `Refs` line the [`issue` field](../docs-audit/report-format.md#structure) prescribes, replacing any such line already there.
 
 Reply with the PR URL and each gap ID with its new status, plus each skipped gap and why.
