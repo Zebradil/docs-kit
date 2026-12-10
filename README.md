@@ -24,7 +24,7 @@ Recommended flow in a consuming project:
 1. `docs-audit` writes the gap report `docs/.audit.md`; it never edits docs.
 2. Review the report: reorder, drop, or fix gaps before any prose lands.
 3. `docs-bootstrap` sets up `docs/`, `site.yaml`, the workflow, and Renovate, then opens a PR.
-4. `docs-write` closes one gap per run with one PR. Repeat, re-auditing when the code moves.
+4. `docs-write` closes every ready gap in one PR, one commit per gap; while the bootstrap PR is open, it adds to that PR. Repeat, re-auditing when the code moves.
 
 The plugin carries no `version`, so its version is the commit it was installed from. Third-party marketplaces do not auto-update by default; pull the latest `main` with `claude plugin marketplace update docs-kit && claude plugin update docs-kit@docs-kit`.
 
