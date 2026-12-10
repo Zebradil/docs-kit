@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.13.0](https://github.com/Zebradil/docs-kit/compare/v0.12.0...v0.13.0) (2026-12-10)
+
+
+### Features
+
+* **skills:** fewer PRs and issues per docs run ([#96](https://github.com/Zebradil/docs-kit/issues/96)) ([266e204](https://github.com/Zebradil/docs-kit/commit/266e20420e4022f74c8d3311bdd3498364a97d91))
+
+
+### Bug Fixes
+
+* **deps:** update dependency @astrojs/starlight to v0.43.1 ([#75](https://github.com/Zebradil/docs-kit/issues/75)) ([8d59180](https://github.com/Zebradil/docs-kit/commit/8d59180a5708ae66d0470447176d1b82f9ece060))
+* **deps:** update dependency @astrojs/starlight to v0.43.2 ([#85](https://github.com/Zebradil/docs-kit/issues/85)) ([5b594f3](https://github.com/Zebradil/docs-kit/commit/5b594f3123ecf2dfaf1b2a0866142616f3cd2579))
+* **deps:** update dependency @fontsource-variable/instrument-sans to v5.3.1 ([#94](https://github.com/Zebradil/docs-kit/issues/94)) ([23b6bdb](https://github.com/Zebradil/docs-kit/commit/23b6bdb801856b632649266059edeea597688346))
+* **deps:** update dependency astro to v7.4.12 ([#74](https://github.com/Zebradil/docs-kit/issues/74)) ([e6ca562](https://github.com/Zebradil/docs-kit/commit/e6ca56258386ff75bf8e8d4f175191e99b322ed6))
+* **deps:** update dependency astro to v7.4.13 ([#79](https://github.com/Zebradil/docs-kit/issues/79)) ([ed4a42e](https://github.com/Zebradil/docs-kit/commit/ed4a42e354b7ed7314b89dc3bca58a7a5255e5d3))
+* **deps:** update dependency astro to v7.4.14 ([#89](https://github.com/Zebradil/docs-kit/issues/89)) ([1917ad8](https://github.com/Zebradil/docs-kit/commit/1917ad8484ada37a6691547b01986d75daa15890))
+* **deps:** update fontsource monorepo ([#93](https://github.com/Zebradil/docs-kit/issues/93)) ([14cc62a](https://github.com/Zebradil/docs-kit/commit/14cc62aabdf8708d4bce41d33427efa0e7051ef2))
+* **schema:** point site.yaml $schema at the raw GitHub URL ([092ce43](https://github.com/Zebradil/docs-kit/commit/092ce430809ed600d29984a5c6e57e245a979ef1))
+
 ## [0.12.0](https://github.com/Zebradil/docs-kit/compare/v0.11.1...v0.12.0) (2026-11-15)
 
 
