@@ -12,7 +12,7 @@ const path = (p) => fileURLToPath(new URL(p, import.meta.url));
 test('schema theme enum matches the shipped theme files', () => {
   const schema = JSON.parse(readFileSync(path('../../schema/site.schema.json'), 'utf8'));
   const themes = readdirSync(path('themes')).map((f) => f.replace(/\.css$/, ''));
-  assert.deepEqual(themes.sort(), schema.properties.theme.enum.sort());
+  assert.deepEqual(themes.sort(), schema.properties.theme.anyOf[0].enum.sort());
 });
 
 test('serves the site at <owner>.github.io/<repo>', () => {
@@ -43,6 +43,16 @@ test('accepts analytics with data-* attributes only', () => {
 
 test('rejects an invalid site.yaml with readable errors', () => {
   assert.throws(() => docsKit({ site: path('../../schema/testdata/broken.yaml') }), /must be one of: default, mono, porridge/);
+});
+
+test("imports the project's sections into the site module, resolved against the docs directory", () => {
+  const dir = mkdtempSync(join(tmpdir(), 'docs-kit-'));
+  const site = join(dir, 'site.yaml');
+  const sections = '\nsections:\n  - { file: ./src/a.mdx, after: features }\n  - { file: ./src/b.astro, after: links }\n';
+  writeFileSync(site, `${readFileSync(path('../../examples/site.yaml'), 'utf8')}${sections}`);
+  const code = docsKit({ site }).vite.plugins[0].load('\0virtual:docs-kit/site');
+  assert.match(code, new RegExp(`^import Section0 from "${join(process.cwd(), 'src/a.mdx')}";`, 'm'));
+  assert.match(code, /^export const sections = \[\{ after: "features", Component: Section0 \}, \{ after: "links", Component: Section1 \}\];$/m);
 });
 
 test('serves a release version below the site root', (t) => {

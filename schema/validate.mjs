@@ -12,12 +12,22 @@ const check = new Ajv2020({ allErrors: true }).compile(schema);
 /** Returns a list of human-readable errors; empty when the site config is valid. */
 export function validateSite(site) {
   if (check(site)) return [...cascadeErrors(site.cascade), ...treeErrors(site.tree)];
-  return check.errors.map((e) => {
-    const where = e.instancePath || '(root)';
-    if (e.keyword === 'enum') return `${where} must be one of: ${e.params.allowedValues.join(', ')}`;
-    if (e.keyword === 'additionalProperties') return `${where} has unknown field '${e.params.additionalProperty}'`;
-    return `${where} ${e.message}`;
-  });
+  // A failed anyOf also reports each branch's error; together they read as one line.
+  const branchesOf = (e) =>
+    check.errors.filter((b) => b.instancePath === e.instancePath && b.schemaPath.startsWith(`${e.schemaPath}/`));
+  const branches = new Set(check.errors.filter((e) => e.keyword === 'anyOf').flatMap(branchesOf));
+  return check.errors
+    .filter((e) => !branches.has(e))
+    .map((e) => {
+      const what = e.keyword === 'anyOf' ? branchesOf(e).map(message).join(', or ') : message(e);
+      return `${e.instancePath || '(root)'} ${what}`;
+    });
+}
+
+function message(e) {
+  if (e.keyword === 'enum') return `must be one of: ${e.params.allowedValues.join(', ')}`;
+  if (e.keyword === 'additionalProperties') return `has unknown field '${e.params.additionalProperty}'`;
+  return e.message;
 }
 
 /** Scenario states must name backends the cascade's tiers declare, each declared once. */

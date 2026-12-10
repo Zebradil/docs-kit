@@ -62,6 +62,26 @@ export { collections } from '@zebradil/docs-kit/content';
 
 Build with `npm ci && npx astro build` from `docs/`. The site is served at `https://<owner>.github.io/<repo>/`, derived from `repo:` in `site.yaml`; with `domain:` set, it is served at `https://<domain>/`. [`packages/docs-kit/fixture/`](packages/docs-kit/fixture/) is a complete example.
 
+To give the site its own design, point `theme:` at a CSS file in the docs directory instead of a kit theme. It sets Starlight's `--sl-color-*` and `--sl-font*` tokens and `--kit-font-display` for headings, like the kit's [themes](packages/docs-kit/themes/), and can `@import` fonts from `@fontsource` packages in the project's own `package.json`:
+
+```yaml
+theme: ./src/theme.css
+```
+
+To add a landing section the kit's data-driven ones cannot show, write it as an Astro or MDX file and name it in `sections:` with the kit section it follows (`install`, `features`, `components` or `links`). The kit wraps it in a `<section>` and its `h2` looks like the kit's; outside the `h2` it gets no Markdown styling, so style it with theme tokens. Starlight's components, such as `Card` and `CardGrid`, work in it:
+
+```yaml
+sections:
+  - { file: ./src/landing/ways-in.mdx, after: install }
+```
+
+To add `meta` or `link` tags to every page, such as an Open Graph image, set `head:`:
+
+```yaml
+head:
+  - { tag: meta, attrs: { property: "og:image", content: "https://example.dev/og.png" } }
+```
+
 To count visitors, set `analytics:` in `site.yaml`; the script is loaded on every page with the given `data-*` attributes:
 
 ```yaml

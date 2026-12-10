@@ -37,8 +37,9 @@
       "maxLength": 400
     },
     "theme": {
-      "description": "Design theme, one of the CSS token files shipped in packages/docs-kit/themes/<name>.css. Changes look only, never layout.",
-      "enum": ["default", "mono", "porridge", "sieve", "vortex"],
+      "description": "Design theme: one of the CSS token files shipped in packages/docs-kit/themes/<name>.css, or the project's own, a path relative to the docs directory starting with './', e.g. './src/theme.css'. The project's file can @import fonts from packages in its own package.json. Changes look only, never layout.",
+      "type": "string",
+      "anyOf": [{ "enum": ["default", "mono", "porridge", "sieve", "vortex"] }, { "pattern": "^\\./.+\\.css$" }],
       "default": "default"
     },
     "logo": {
@@ -60,9 +61,9 @@
       }
     },
     "art": {
-      "description": "Illustration in the hero, beside the title. When set, the flow panel moves to a section below the hero. Path relative to the docs directory, starting with './'. The SVG is inlined, so its own <style> can animate it and follow the color scheme with :root[data-theme='light'] selectors; it is hidden from screen readers.",
+      "description": "Illustration in the hero, beside the title. When set, the flow panel moves to a section below the hero. Path relative to the docs directory, starting with './': an SVG, or an HTML fragment for a picture made of text. The file is inlined, so its own <style> can animate it and follow the color scheme with :root[data-theme='light'] selectors; that style applies to the whole page, so prefix its class names. It is hidden from screen readers.",
       "type": "string",
-      "pattern": "^\\./.+\\.svg$"
+      "pattern": "^\\./.+\\.(svg|html)$"
     },
     "repo": {
       "description": "Repository URL, used for the GitHub link and 'edit this page' links.",
@@ -90,6 +91,25 @@
           "type": "object",
           "propertyNames": { "pattern": "^data-[a-z0-9-]+$" },
           "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "head": {
+      "description": "Extra tags in the <head> of every page, such as Open Graph meta tags or font preloads. Only meta and link tags; a script goes in 'analytics'.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tag", "attrs"],
+        "properties": {
+          "tag": { "description": "Tag name.", "enum": ["meta", "link"] },
+          "attrs": {
+            "description": "Attributes of the tag, e.g. { property: 'og:image', content: 'https://example.dev/og.png' }. No on* attributes, so the tag cannot carry inline event handlers.",
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": { "pattern": "^(?!on)[a-z][a-z0-9:-]*$" },
+            "additionalProperties": { "type": "string" }
+          }
         }
       }
     },
@@ -458,6 +478,26 @@
         "properties": {
           "label": { "description": "Link text.", "type": "string", "minLength": 1 },
           "href": { "description": "Absolute URL.", "type": "string", "pattern": "^https?://" }
+        }
+      }
+    },
+    "sections": {
+      "description": "The project's own landing sections, for what no data-driven section shows. Each is an Astro or MDX file; the kit renders its default export in a <section> after one of the kit's sections, styled by the theme like the kit's own. Several after the same section keep their order.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "after"],
+        "properties": {
+          "file": {
+            "description": "Path relative to the docs directory, starting with './', e.g. './src/landing/ways-in.mdx'.",
+            "type": "string",
+            "pattern": "^\\./.+\\.(astro|mdx)$"
+          },
+          "after": {
+            "description": "The kit section it follows: 'install' (right below the hero), 'features', 'components' or 'links' (the end of the page). The position holds when that section is not shown.",
+            "enum": ["install", "features", "components", "links"]
+          }
         }
       }
     },
