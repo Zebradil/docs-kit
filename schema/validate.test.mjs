@@ -63,6 +63,14 @@ test('illustrations are SVG or HTML files relative to the docs directory', () =>
   assert.deepEqual(validateSite(site), ['/art must match pattern "^\\./.+\\.(svg|html)$"']);
 });
 
+test('the hero icon is an SVG relative to the docs directory', () => {
+  const site = load('../examples/site.yaml');
+  site.icon = './src/assets/icon.svg';
+  assert.deepEqual(validateSite(site), []);
+  site.icon = './src/assets/icon.png';
+  assert.deepEqual(validateSite(site), ['/icon must match pattern "^\\./.+\\.svg$"']);
+});
+
 test("a theme is a kit theme's name or the project's own CSS file", () => {
   const site = load('../examples/site.yaml');
   site.theme = './src/theme.css';

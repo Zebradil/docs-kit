@@ -52,12 +52,14 @@ jobs:
                    <(sed -E 's|/_astro/[^"]+\.css||g' "../dist-$other/$page")
             done
           done
-      - name: Project head tags and sections are on the landing page
+      - name: Project head tags, sections, icon and footer are in the pages
         run: |
           cd dist-default
           grep -F '<meta property="og:image" content="https://zebradil.github.io/docs-kit/og.png"' index.html
           grep -F 'Project sections' index.html
           grep -F "Built from the fixture's own Astro section." index.html
+          grep -F 'class="kit-icon"' index.html
+          for page in index.html guides/configure/index.html; do grep -F '<code>MIT</code> licensed' "$page"; done
       - name: Pages are served as Markdown for agents
         run: |
           cd dist-default

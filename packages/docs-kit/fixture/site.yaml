@@ -3,6 +3,8 @@ name: fixture
 tagline: Test site that exercises every part of the docs-kit layout.
 headline: Every part of the layout, on one page.
 eyebrow: docs-kit fixture
+icon: ./src/assets/logo.svg
+footer: "fixture · `MIT` licensed"
 description: The landing page is rendered from `site.yaml` and the files it names; this fixture sets every optional field.
 theme: default
 logo: { light: ./src/assets/logo.svg, dark: ./src/assets/logo-dark.svg }

@@ -55,7 +55,10 @@ export default function docsKit({ site: sitePath = 'site.yaml' } = {}) {
         social: [{ icon: 'github', label: 'GitHub', href: site.repo }],
         // A release's pages live in a tag, which GitHub cannot edit.
         editLink: version ? {} : { baseUrl: `${site.repo}/edit/main/docs/` },
-        components: site.versions ? { SiteTitle: kitPath('SiteTitle.astro'), Banner: kitPath('Banner.astro') } : {},
+        components: {
+          ...(site.versions && { SiteTitle: kitPath('SiteTitle.astro'), Banner: kitPath('Banner.astro') }),
+          ...(site.footer && { Footer: kitPath('Footer.astro') }),
+        },
         customCss: [kitPath('layout.css'), theme],
         sidebar: [
           { label: 'Getting started', slug: 'getting-started' },

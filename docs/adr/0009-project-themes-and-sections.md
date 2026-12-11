@@ -6,13 +6,15 @@ Status: accepted, 2026-12-11
 
 Each consuming project with its own brand so far got a theme in the kit: `porridge` for kasha, `sieve` for sito, `vortex` for myks. None of them is reused by another project, yet each one adds font dependencies to the kit and needs a kit release before the project can change a color. sklad's redesign would add a fourth.
 
-sklad's design also has a landing section the kit does not have: three cards, one per way into the vault. ADR 0004 keeps the landing layout in the kit, and ADR 0006 added data-driven sections (`diff`, `tree`) for needs two projects shared. A data-driven section for every one-off need would grow the schema the same way one-off themes grow the themes directory.
+sklad's design also has a landing section the kit does not have: three cards, one per way into the vault. It also puts the app icon above the hero title and the logo with the license in the footer. ADR 0004 keeps the landing layout in the kit, and ADR 0006 added data-driven sections (`diff`, `tree`) for needs two projects shared. A data-driven section for every one-off need would grow the schema the same way one-off themes grow the themes directory.
 
 ## Decision
 
 - `theme:` takes either a kit theme's name or a path to the project's own CSS file (`./src/theme.css`). Starlight resolves the path against the docs directory. The file follows the same rule as a kit theme: tokens and heading fonts, no layout. It imports fonts from `@fontsource` packages in the project's own `package.json`.
 - `sections:` names Astro or MDX files in the docs directory, each placed after one of the kit's sections: `install`, `features`, `components` or `links`. The kit imports them through its `virtual:docs-kit/site` module, since Astro imports only paths known at build time, and renders each in a `<section>` of the landing page. Projects add sections; they never replace or reorder the kit's.
 - `head:` adds `meta` and `link` tags to every page, such as an Open Graph image. Scripts stay in `analytics:`, and no `on*` attribute is accepted.
+- `icon:` puts an SVG above the hero title. It rides in Starlight's tagline slot like the eyebrow, and CSS moves it first, since the hero has no other slot.
+- `footer:` adds a line with the logo to the foot of every page, after Starlight's own footer. The kit overrides Starlight's `Footer` only when it is set, as it does `SiteTitle` for `versions:`.
 - `art:` also takes an HTML fragment, for a hero picture made of text, which is easier to keep sharp and editable as HTML than as SVG text.
 - The kit's named themes stay as presets. Moving `porridge`, `sieve` and `vortex` into their projects is left to those projects.
 

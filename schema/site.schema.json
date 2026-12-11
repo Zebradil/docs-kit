@@ -30,6 +30,17 @@
       "minLength": 1,
       "maxLength": 60
     },
+    "icon": {
+      "description": "Icon above the landing hero title, such as the project's app icon. An SVG relative to the docs directory, starting with './'; it is inlined like 'art', so its own <style> can follow the color scheme, and hidden from screen readers.",
+      "type": "string",
+      "pattern": "^\\./.+\\.svg$"
+    },
+    "footer": {
+      "description": "Line at the foot of every page, after the logo, e.g. 'sklad · MIT licensed'; renders `inline code`.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
     "description": {
       "description": "Paragraph under the landing hero title, one to three sentences; renders `inline code`. Defaults to 'tagline'.",
       "type": "string",

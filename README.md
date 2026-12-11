@@ -75,6 +75,13 @@ sections:
   - { file: ./src/landing/ways-in.mdx, after: install }
 ```
 
+To show the project's icon above the hero title, set `icon:` to an SVG; to end every page with the logo and a line such as the license, set `footer:`:
+
+```yaml
+icon: ./src/assets/icon.svg
+footer: "sklad · MIT licensed"
+```
+
 To add `meta` or `link` tags to every page, such as an Open Graph image, set `head:`:
 
 ```yaml
