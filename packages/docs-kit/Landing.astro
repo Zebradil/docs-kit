@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { Code, LinkCard, TabItem, Tabs } from '@astrojs/starlight/components';
-import site from 'virtual:docs-kit/site';
+import site, { sections } from 'virtual:docs-kit/site';
 import { escape, inline } from './text.mjs';
 import Cascade from './Cascade.astro';
 import Diff from './Diff.astro';
@@ -11,11 +11,14 @@ import Tree from './Tree.astro';
 // The hero's text column is Starlight's: the eyebrow rides in the tagline slot and CSS moves it above the title.
 const lede = `<span class="kit-lede">${inline(site.description ?? site.tagline)}</span>`;
 const eyebrow = site.eyebrow ? `<span class="kit-eyebrow">${escape(site.eyebrow)}</span>` : '';
+const subtitle = site.subtitle ? `<span class="kit-subtitle">${inline(site.subtitle)}</span>` : '';
 
 // Illustrations are project content, inlined so they can follow the color scheme and animate.
 // Paths are relative to the docs directory, the working directory of a build.
-const svg = (path: string) => readFileSync(path, 'utf8');
-const art = site.art && `<div class="kit-art" aria-hidden="true">${svg(site.art)}</div>`;
+const file = (path: string) => readFileSync(path, 'utf8');
+// The icon rides in the tagline slot like the eyebrow, and CSS moves it above both.
+const icon = site.icon ? `<span class="kit-icon" aria-hidden="true">${file(site.icon)}</span>` : '';
+const art = site.art && `<div class="kit-art" aria-hidden="true">${file(site.art)}</div>`;
 
 // The flow panel fills Starlight's hero image slot, which only takes an HTML string, unless `art` takes it;
 // then the panel opens a section below the hero. With `flow.art` the rows stay for screen readers only.
@@ -27,7 +30,7 @@ const flow =
   [
     `<div class="kit-flow">`,
     art ? '' : `<p class="kit-flow-title">${escape(site.flow.title ?? 'How it fits')}</p>`,
-    site.flow.art ? `<div class="kit-flow-art" aria-hidden="true">${svg(site.flow.art)}</div><div class="sr-only">` : '',
+    site.flow.art ? `<div class="kit-flow-art" aria-hidden="true">${file(site.flow.art)}</div><div class="sr-only">` : '',
     ...site.flow.steps.map(
       (s) =>
         `<div class="kit-flow-row">${node(s.from)}` +
@@ -45,7 +48,7 @@ const frontmatter = {
   template: 'splash' as const,
   hero: {
     title: escape(site.headline ?? site.name),
-    tagline: eyebrow + lede,
+    tagline: icon + eyebrow + subtitle + lede,
     ...((art || flow) && { image: { html: art || flow } }),
     actions: [
       { text: 'Get started', link: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/getting-started/`, icon: 'right-arrow' },
@@ -54,6 +57,8 @@ const frontmatter = {
   },
 };
 const number = (i: number) => String(i + 1).padStart(2, '0');
+// The project's own sections that follow the kit section `where`.
+const after = (where: string) => sections.filter((s) => s.after === where).map((s) => s.Component);
 ---
 
 <StarlightPage frontmatter={frontmatter}>
@@ -63,6 +68,8 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
         {site.install.map((m) => <TabItem label={m.label}><Code code={m.code} lang="sh" /></TabItem>)}
       </Tabs>
     </section>
+
+    {after('install').map((Section) => <section><Section /></section>)}
 
     {site.diff && <Diff />}
 
@@ -97,6 +104,8 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
       </div>
     </section>
 
+    {after('features').map((Section) => <section><Section /></section>)}
+
     {
       site.components && (
         <section class="kit-components">
@@ -118,6 +127,8 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
       )
     }
 
+    {after('components').map((Section) => <section><Section /></section>)}
+
     {
       !!site.links?.length && (
         <section>
@@ -128,6 +139,8 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
         </section>
       )
     }
+
+    {after('links').map((Section) => <section><Section /></section>)}
   </div>
 </StarlightPage>
 
@@ -144,6 +157,14 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
     letter-spacing: -0.03em;
     line-height: 1.05;
   }
+  .kit-icon {
+    order: -2;
+    display: flex;
+  }
+  .kit-icon svg {
+    width: 4.5rem;
+    height: auto;
+  }
   .kit-eyebrow {
     order: -1;
     font-family: var(--sl-font-mono);
@@ -151,6 +172,12 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--sl-color-text-accent);
+  }
+  .kit-subtitle {
+    font-size: clamp(var(--sl-text-lg), calc(0.25rem + 2vw), var(--sl-text-2xl));
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--sl-color-white);
   }
   .kit-lede {
     font-size: clamp(var(--sl-text-base), calc(0.0625rem + 2vw), var(--sl-text-xl));

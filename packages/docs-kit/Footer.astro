@@ -1,0 +1,34 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { logos } from 'virtual:starlight/user-images';
+import site from 'virtual:docs-kit/site';
+import { inline } from './text.mjs';
+
+// One logo for both schemes is the same image under both keys.
+const both = logos.light && logos.light !== logos.dark;
+---
+
+<Default />
+<p class="kit-footer">
+  {/* Print uses the light palette, so it shows the light logo, as Starlight's SiteTitle does. */}
+  {logos.dark && <img class:list={{ 'light:sl-hidden print:hidden': both }} src={logos.dark.src} alt="" />}
+  {both && <img class="dark:sl-hidden print:block" src={logos.light.src} alt="" />}
+  <span set:html={inline(site.footer)} />
+</p>
+
+<style>
+  .kit-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .kit-footer img {
+    width: auto;
+    height: 1.25rem;
+  }
+</style>

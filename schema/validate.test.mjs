@@ -14,7 +14,7 @@ test('broken site.yaml reports every problem readably', () => {
   assert.deepEqual(validateSite(load('./testdata/broken.yaml')).sort(), [
     "(root) must have required property 'tagline'",
     '/features must NOT have more than 6 items',
-    '/theme must be one of: default, mono, porridge, sieve, vortex',
+    '/theme must be one of: default, mono, porridge, sieve, vortex, or must match pattern "^\\./src/.+\\.css$"',
   ]);
 });
 
@@ -55,8 +55,54 @@ test('a tree needs a node with an id, and ids are unique', () => {
   assert.deepEqual(validateSite(site), ["/tree declares id 'x' more than once"]);
 });
 
-test('illustrations are SVG files relative to the docs directory', () => {
+test('illustrations are SVG or HTML files relative to the docs directory', () => {
   const site = load('../examples/site.yaml');
+  site.art = './src/assets/hero.html';
+  assert.deepEqual(validateSite(site), []);
   site.art = 'src/assets/hero.png';
-  assert.deepEqual(validateSite(site), ['/art must match pattern "^\\./.+\\.svg$"']);
+  assert.deepEqual(validateSite(site), ['/art must match pattern "^\\./.+\\.(svg|html)$"']);
+});
+
+test('the hero icon is an SVG relative to the docs directory', () => {
+  const site = load('../examples/site.yaml');
+  site.icon = './src/assets/icon.svg';
+  assert.deepEqual(validateSite(site), []);
+  site.icon = './src/assets/icon.png';
+  assert.deepEqual(validateSite(site), ['/icon must match pattern "^\\./.+\\.svg$"']);
+});
+
+test("a theme is a kit theme's name or the project's own CSS file", () => {
+  const site = load('../examples/site.yaml');
+  site.theme = './src/theme.css';
+  assert.deepEqual(validateSite(site), []);
+  site.theme = './public/theme.css';
+  assert.match(validateSite(site)[0], /must match pattern/);
+  site.theme = 7;
+  assert.deepEqual(validateSite(site), ['/theme must be string']);
+});
+
+test('head takes meta and link tags without event handlers', () => {
+  const site = load('../examples/site.yaml');
+  site.head = [{ tag: 'meta', attrs: { property: 'og:image', content: 'https://example.dev/og.png' } }];
+  assert.deepEqual(validateSite(site), []);
+  site.head = [
+    { tag: 'script', attrs: { src: 'https://example.dev/x.js' } },
+    { tag: 'link', attrs: { onload: 'alert(1)' } },
+  ];
+  assert.deepEqual(validateSite(site), [
+    '/head/0/tag must be one of: meta, link',
+    '/head/1/attrs must match pattern "^(?!on)[a-z][a-z0-9:-]*$"',
+    '/head/1/attrs property name must be valid',
+  ]);
+});
+
+test("a project's sections are Astro or MDX files after a kit section", () => {
+  const site = load('../examples/site.yaml');
+  site.sections = [{ file: './src/landing/a.mdx', after: 'install' }];
+  assert.deepEqual(validateSite(site), []);
+  site.sections = [{ file: './src/landing/a.md', after: 'hero' }];
+  assert.deepEqual(validateSite(site), [
+    '/sections/0/file must match pattern "^\\./.+\\.(astro|mdx)$"',
+    '/sections/0/after must be one of: install, features, components, links',
+  ]);
 });
