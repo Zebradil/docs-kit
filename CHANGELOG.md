@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.14.0](https://github.com/Zebradil/docs-kit/compare/v0.13.0...v0.14.0) (2026-12-11)
+
+
+### Features
+
+* project themes, sections, hero icon and subtitle, footer and head tags ([#97](https://github.com/Zebradil/docs-kit/issues/97)) ([515e722](https://github.com/Zebradil/docs-kit/commit/515e72215f40847f7ab11d8fc12fb616b7880a47))
+
+
+### Bug Fixes
+
+* **deps:** restore versioned docs builds ([#98](https://github.com/Zebradil/docs-kit/issues/98)) ([b38eb23](https://github.com/Zebradil/docs-kit/commit/b38eb23668e744e0ecd089a0660201db435ee715))
+
 ## [0.13.0](https://github.com/Zebradil/docs-kit/compare/v0.12.0...v0.13.0) (2026-12-10)
 
 
