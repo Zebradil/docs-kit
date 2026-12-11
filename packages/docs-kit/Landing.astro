@@ -1,5 +1,5 @@
 ---
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { Code, LinkCard, TabItem, Tabs } from '@astrojs/starlight/components';
 import site, { sections } from 'virtual:docs-kit/site';
@@ -42,6 +42,7 @@ const flow =
     '</div>',
   ].join('');
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const frontmatter = {
   title: site.name,
   description: site.tagline,
@@ -51,19 +52,27 @@ const frontmatter = {
     tagline: icon + eyebrow + subtitle + lede,
     ...((art || flow) && { image: { html: art || flow } }),
     actions: [
-      { text: 'Get started', link: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/getting-started/`, icon: 'right-arrow' },
+      { text: 'Get started', link: `${base}/getting-started/`, icon: 'right-arrow' },
       { text: 'GitHub', link: site.repo, icon: 'github', variant: 'minimal' },
     ],
   },
 };
 const number = (i: number) => String(i + 1).padStart(2, '0');
+// A component without `href` links to its CLI reference page when help2md wrote one (`sklad search` is sklad-search.md).
+const cliPage = (name: string) => {
+  const slug = name.trim().split(/\s+/).join('-');
+  return existsSync(`src/content/docs/reference/cli/${slug}.md`) ? `${base}/reference/cli/${slug}/` : undefined;
+};
 // The project's own sections that follow the kit section `where`.
 const after = (where: string) => sections.filter((s) => s.after === where).map((s) => s.Component);
 ---
 
 <StarlightPage frontmatter={frontmatter}>
   <div class="kit-landing not-content">
-    <section class="kit-install" aria-label="Install">
+    {after('hero').map((Section) => <section><Section /></section>)}
+
+    <section class="kit-install">
+      <h2>Install</h2>
       <Tabs>
         {site.install.map((m) => <TabItem label={m.label}><Code code={m.code} lang="sh" /></TabItem>)}
       </Tabs>
@@ -114,14 +123,15 @@ const after = (where: string) => sections.filter((s) => s.after === where).map((
             {site.components.intro && <p set:html={inline(site.components.intro)} />}
           </div>
           <dl>
-            {site.components.items.map((c) => (
-              <div>
-                <dt>
-                  <code>{c.name}</code>
-                </dt>
-                <dd set:html={inline(c.body)} />
-              </div>
-            ))}
+            {site.components.items.map((c) => {
+              const href = c.href ?? cliPage(c.name);
+              return (
+                <div>
+                  <dt>{href ? <a href={href}><code>{c.name}</code></a> : <code>{c.name}</code>}</dt>
+                  <dd set:html={inline(c.body)} />
+                </div>
+              );
+            })}
           </dl>
         </section>
       )
@@ -386,6 +396,12 @@ const after = (where: string) => sections.filter((s) => s.after === where).map((
     font-size: var(--sl-text-sm);
     font-weight: 600;
     color: var(--sl-color-white);
+  }
+  .kit-components dt a {
+    text-decoration: none;
+  }
+  .kit-components dt a:hover code {
+    color: var(--sl-color-text-accent);
   }
   .kit-components dd {
     margin: 0.25rem 0 0;

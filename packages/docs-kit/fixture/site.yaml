@@ -89,7 +89,8 @@ components:
   items:
     - { name: "@zebradil/docs-kit", body: Astro config and landing page. }
     - { name: help2md, body: CLI reference from `--help`. }
-    - { name: docs.yml, body: Reusable build and deploy workflow. }
+    - { name: docs.yml, body: Reusable build and deploy workflow., href: "https://github.com/Zebradil/docs-kit/blob/main/.github/workflows/docs.yml" }
+    - { name: clapdemo run, body: Links to its CLI reference page. }
 sections:
   - { file: ./src/landing/sections.mdx, after: features }
   - { file: ./src/landing/closing.astro, after: links }
