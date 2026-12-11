@@ -3,11 +3,16 @@ name: fixture
 tagline: Test site that exercises every part of the docs-kit layout.
 headline: Every part of the layout, on one page.
 eyebrow: docs-kit fixture
-description: The landing page is rendered from `site.yaml` only; this fixture sets every optional field.
+subtitle: A layout for small projects' docs.
+icon: ./src/assets/logo.svg
+footer: "fixture · `MIT` licensed"
+description: The landing page is rendered from `site.yaml` and the files it names; this fixture sets every optional field.
 theme: default
 logo: { light: ./src/assets/logo.svg, dark: ./src/assets/logo-dark.svg }
 art: ./src/assets/hero.svg
 repo: https://github.com/Zebradil/docs-kit
+head:
+  - { tag: meta, attrs: { property: "og:image", content: "https://zebradil.github.io/docs-kit/og.png" } }
 install:
   - { label: Nix, code: "nix run github:Zebradil/fixture" }
   - { label: Cargo, code: "cargo install fixture" }
@@ -85,6 +90,9 @@ components:
     - { name: "@zebradil/docs-kit", body: Astro config and landing page. }
     - { name: help2md, body: CLI reference from `--help`. }
     - { name: docs.yml, body: Reusable build and deploy workflow. }
+sections:
+  - { file: ./src/landing/sections.mdx, after: features }
+  - { file: ./src/landing/closing.astro, after: links }
 links:
   - { label: Content contract, href: "https://github.com/Zebradil/docs-kit/blob/main/schema/site.schema.json" }
 reference:

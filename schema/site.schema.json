@@ -24,11 +24,28 @@
       "minLength": 1,
       "maxLength": 80
     },
+    "subtitle": {
+      "description": "Line under the landing hero title, above the description, set larger than it: what the project is in a few words. Shown only when set; renders `inline code`.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
     "eyebrow": {
       "description": "Short label above the landing hero title, e.g. the project category.",
       "type": "string",
       "minLength": 1,
       "maxLength": 60
+    },
+    "icon": {
+      "description": "Icon above the landing hero title, such as the project's app icon. An SVG relative to the docs directory, starting with './'; it is inlined like 'art', so its own <style> can follow the color scheme, and hidden from screen readers.",
+      "type": "string",
+      "pattern": "^\\./.+\\.svg$"
+    },
+    "footer": {
+      "description": "Line at the foot of every page, after the logo, e.g. 'sklad · MIT licensed'; renders `inline code`.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
     },
     "description": {
       "description": "Paragraph under the landing hero title, one to three sentences; renders `inline code`. Defaults to 'tagline'.",
@@ -37,8 +54,9 @@
       "maxLength": 400
     },
     "theme": {
-      "description": "Design theme, one of the CSS token files shipped in packages/docs-kit/themes/<name>.css. Changes look only, never layout.",
-      "enum": ["default", "mono", "porridge", "sieve", "vortex"],
+      "description": "Design theme: one of the CSS token files shipped in packages/docs-kit/themes/<name>.css, or the project's own, a CSS file under the docs directory's src/, e.g. './src/theme.css'; Starlight refuses one under public/. The project's file can @import fonts from packages in its own package.json. Changes look only, never layout.",
+      "type": "string",
+      "anyOf": [{ "enum": ["default", "mono", "porridge", "sieve", "vortex"] }, { "pattern": "^\\./src/.+\\.css$" }],
       "default": "default"
     },
     "logo": {
@@ -60,9 +78,9 @@
       }
     },
     "art": {
-      "description": "Illustration in the hero, beside the title. When set, the flow panel moves to a section below the hero. Path relative to the docs directory, starting with './'. The SVG is inlined, so its own <style> can animate it and follow the color scheme with :root[data-theme='light'] selectors; it is hidden from screen readers.",
+      "description": "Illustration in the hero, beside the title. When set, the flow panel moves to a section below the hero. Path relative to the docs directory, starting with './': an SVG, or an HTML fragment for a picture made of text. The file is inlined, so its own <style> can animate it and follow the color scheme with :root[data-theme='light'] selectors; that style applies to the whole page, so prefix its class names. It is hidden from screen readers.",
       "type": "string",
-      "pattern": "^\\./.+\\.svg$"
+      "pattern": "^\\./.+\\.(svg|html)$"
     },
     "repo": {
       "description": "Repository URL, used for the GitHub link and 'edit this page' links.",
@@ -90,6 +108,25 @@
           "type": "object",
           "propertyNames": { "pattern": "^data-[a-z0-9-]+$" },
           "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "head": {
+      "description": "Extra tags in the <head> of every page, such as Open Graph meta tags or font preloads. They are site-wide defaults: a page whose frontmatter sets a tag with the same name or property keeps its own. Only meta and link tags; a script goes in 'analytics'.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tag", "attrs"],
+        "properties": {
+          "tag": { "description": "Tag name.", "enum": ["meta", "link"] },
+          "attrs": {
+            "description": "Attributes of the tag, e.g. { property: 'og:image', content: 'https://example.dev/og.png' }. No on* attributes, so the tag cannot carry inline event handlers.",
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": { "pattern": "^(?!on)[a-z][a-z0-9:-]*$" },
+            "additionalProperties": { "type": "string" }
+          }
         }
       }
     },
@@ -461,8 +498,28 @@
         }
       }
     },
+    "sections": {
+      "description": "The project's own landing sections, for what no data-driven section shows. Each is an Astro or MDX file; the kit renders its default export in a <section> after one of the kit's sections, styled by the theme like the kit's own. Several after the same section keep their order.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "after"],
+        "properties": {
+          "file": {
+            "description": "Path relative to the docs directory, starting with './', e.g. './src/landing/ways-in.mdx'.",
+            "type": "string",
+            "pattern": "^\\./.+\\.(astro|mdx)$"
+          },
+          "after": {
+            "description": "The kit section it follows: 'install' (right below the hero), 'features', 'components' or 'links' (the end of the page). The position holds when that section is not shown.",
+            "enum": ["install", "features", "components", "links"]
+          }
+        }
+      }
+    },
     "versions": {
-      "description": "Publishes the docs of past releases next to the default branch's, which stay at the site root. Each selected minor version is served at <site>/vX.Y/ from its newest patch tag (vX.Y.Z), with a version switcher in the header that marks the newest release. A release's pages, src/assets and public/ come from its tag; site.yaml and the kit come from the default branch, so every version gets the current theme. Pre-releases and tags without the docs directory's src/content/docs are skipped.",
+      "description": "Publishes the docs of past releases next to the default branch's, which stay at the site root. Each selected minor version is served at <site>/vX.Y/ from its newest patch tag (vX.Y.Z), with a version switcher in the header that marks the newest release. A release's pages, src/assets and public/ come from its tag; site.yaml, the files it names and the kit come from the default branch, so every version gets the current theme and landing page. Pre-releases and tags without the docs directory's src/content/docs are skipped.",
       "type": "object",
       "additionalProperties": false,
       "properties": {

@@ -62,6 +62,33 @@ export { collections } from '@zebradil/docs-kit/content';
 
 Build with `npm ci && npx astro build` from `docs/`. The site is served at `https://<owner>.github.io/<repo>/`, derived from `repo:` in `site.yaml`; with `domain:` set, it is served at `https://<domain>/`. [`packages/docs-kit/fixture/`](packages/docs-kit/fixture/) is a complete example.
 
+To give the site its own design, point `theme:` at a CSS file under the docs directory's `src/` instead of a kit theme; Starlight refuses one under `public/`. It sets Starlight's `--sl-color-*` and `--sl-font*` tokens and `--kit-font-display` for headings, like the kit's [themes](packages/docs-kit/themes/), and can `@import` fonts from `@fontsource` packages in the project's own `package.json`:
+
+```yaml
+theme: ./src/theme.css
+```
+
+To add a landing section the kit's data-driven ones cannot show, write it as an Astro or MDX file and name it in `sections:` with the kit section it follows (`install`, `features`, `components` or `links`). The kit wraps it in a `<section>` and its `h2` looks like the kit's; outside the `h2` it gets no Markdown styling, so style it with theme tokens. Starlight's components, such as `Card` and `CardGrid`, work in it:
+
+```yaml
+sections:
+  - { file: ./src/landing/ways-in.mdx, after: install }
+```
+
+To show the project's icon above the hero title, set `icon:` to an SVG; to end every page with the logo and a line such as the license, set `footer:`:
+
+```yaml
+icon: ./src/assets/icon.svg
+footer: "sklad · MIT licensed"
+```
+
+To add `meta` or `link` tags to every page, such as an Open Graph image, set `head:`. They are site-wide defaults: a page whose frontmatter sets a tag with the same `name` or `property` keeps its own.
+
+```yaml
+head:
+  - { tag: meta, attrs: { property: "og:image", content: "https://example.dev/og.png" } }
+```
+
 To count visitors, set `analytics:` in `site.yaml`; the script is loaded on every page with the given `data-*` attributes:
 
 ```yaml
@@ -80,7 +107,7 @@ versions:
   pin: [v1.4]   # always, e.g. a long-term support line
 ```
 
-The default branch stays at the site root. Each selected minor version is rebuilt from its newest patch tag `vX.Y.Z` with the current kit at `/vX.Y/`, from the tag's `src/content/docs`, `src/assets` and `public/`, with `site.yaml` from the default branch. A version switcher appears in the header and marks the newest release, a banner on every other version, the default branch's included, links to the latest release, and release pages are kept out of search engines. Links between pages stay within a version only when they are relative. The workflow builds the versions only when it deploys; a release that no longer builds is skipped with a warning. To try it locally, run `npx astro build && npx --no-install docs-kit-versions` from `docs/` and serve `dist/`. See [ADR 0008](docs/adr/0008-versioned-docs-from-release-tags.md).
+The default branch stays at the site root. Each selected minor version is rebuilt from its newest patch tag `vX.Y.Z` with the current kit at `/vX.Y/`, from the tag's `src/content/docs`, `src/assets` and `public/`, with `site.yaml` and the files it names (theme, sections, logo, illustrations, icon) from the default branch. A version switcher appears in the header and marks the newest release, a banner on every other version, the default branch's included, links to the latest release, and release pages are kept out of search engines. Links between pages stay within a version only when they are relative. The workflow builds the versions only when it deploys; a release that no longer builds is skipped with a warning. To try it locally, run `npx astro build && npx --no-install docs-kit-versions` from `docs/` and serve `dist/`. See [ADR 0008](docs/adr/0008-versioned-docs-from-release-tags.md).
 
 For coding agents and LLMs, every site serves [`/llms.txt`](https://llmstxt.org), an index of all pages, and `/llms-full.txt`, all pages in one file. Each page's Markdown source is also served at its URL with `.md` appended (`/guides/configure/` → `/guides/configure.md`), with relative links made absolute. GitHub Pages cannot vary a response on the `Accept` header, so the `.md` URLs are the only Markdown route.
 

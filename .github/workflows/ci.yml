@@ -35,22 +35,32 @@ jobs:
       # pages.yml) keeps whatever the kit declared when it was generated, since npm never refreshes a
       # file: dependency's metadata.
       - run: npm install --no-package-lock
+      # ./src/theme.css is a project's own theme; it builds to dist-theme.
       - name: Build with each theme
         run: |
-          for theme in default mono porridge sieve vortex; do
-            sed -i "s/^theme: .*/theme: $theme/" site.yaml
-            npx astro build --outDir "dist-$theme"
+          for theme in default mono porridge sieve vortex ./src/theme.css; do
+            sed -i "s|^theme: .*|theme: $theme|" site.yaml
+            npx astro build --outDir "dist-$(basename "$theme" .css)"
           done
       # A theme changes look only: pages must be identical except for the hashed stylesheet name.
       - name: Themes change only CSS
         run: |
           cd dist-default
           find . -name '*.html' | while read -r page; do
-            for other in mono porridge sieve vortex; do
+            for other in mono porridge sieve vortex theme; do
               diff <(sed -E 's|/_astro/[^"]+\.css||g' "$page") \
                    <(sed -E 's|/_astro/[^"]+\.css||g' "../dist-$other/$page")
             done
           done
+      - name: Project head tags, sections, icon and footer are in the pages
+        run: |
+          cd dist-default
+          grep -F '<meta property="og:image" content="https://zebradil.github.io/docs-kit/og.png"' index.html
+          grep -F 'Project sections' index.html
+          grep -F "Built from the fixture's own Astro section." index.html
+          grep -F 'class="kit-icon"' index.html
+          grep -F 'class="kit-subtitle"' index.html
+          for page in index.html guides/configure/index.html; do grep -F '<code>MIT</code> licensed' "$page"; done
       - name: Pages are served as Markdown for agents
         run: |
           cd dist-default
