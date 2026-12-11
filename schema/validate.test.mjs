@@ -14,7 +14,7 @@ test('broken site.yaml reports every problem readably', () => {
   assert.deepEqual(validateSite(load('./testdata/broken.yaml')).sort(), [
     "(root) must have required property 'tagline'",
     '/features must NOT have more than 6 items',
-    '/theme must be one of: default, mono, porridge, sieve, vortex, or must match pattern "^\\./.+\\.css$"',
+    '/theme must be one of: default, mono, porridge, sieve, vortex, or must match pattern "^\\./src/.+\\.css$"',
   ]);
 });
 
@@ -75,6 +75,8 @@ test("a theme is a kit theme's name or the project's own CSS file", () => {
   const site = load('../examples/site.yaml');
   site.theme = './src/theme.css';
   assert.deepEqual(validateSite(site), []);
+  site.theme = './public/theme.css';
+  assert.match(validateSite(site)[0], /must match pattern/);
   site.theme = 7;
   assert.deepEqual(validateSite(site), ['/theme must be string']);
 });

@@ -48,9 +48,9 @@
       "maxLength": 400
     },
     "theme": {
-      "description": "Design theme: one of the CSS token files shipped in packages/docs-kit/themes/<name>.css, or the project's own, a path relative to the docs directory starting with './', e.g. './src/theme.css'. The project's file can @import fonts from packages in its own package.json. Changes look only, never layout.",
+      "description": "Design theme: one of the CSS token files shipped in packages/docs-kit/themes/<name>.css, or the project's own, a CSS file under the docs directory's src/, e.g. './src/theme.css'; Starlight refuses one under public/. The project's file can @import fonts from packages in its own package.json. Changes look only, never layout.",
       "type": "string",
-      "anyOf": [{ "enum": ["default", "mono", "porridge", "sieve", "vortex"] }, { "pattern": "^\\./.+\\.css$" }],
+      "anyOf": [{ "enum": ["default", "mono", "porridge", "sieve", "vortex"] }, { "pattern": "^\\./src/.+\\.css$" }],
       "default": "default"
     },
     "logo": {
@@ -106,7 +106,7 @@
       }
     },
     "head": {
-      "description": "Extra tags in the <head> of every page, such as Open Graph meta tags or font preloads. Only meta and link tags; a script goes in 'analytics'.",
+      "description": "Extra tags in the <head> of every page, such as Open Graph meta tags or font preloads. They are site-wide defaults: a page whose frontmatter sets a tag with the same name or property keeps its own. Only meta and link tags; a script goes in 'analytics'.",
       "type": "array",
       "items": {
         "type": "object",
@@ -513,7 +513,7 @@
       }
     },
     "versions": {
-      "description": "Publishes the docs of past releases next to the default branch's, which stay at the site root. Each selected minor version is served at <site>/vX.Y/ from its newest patch tag (vX.Y.Z), with a version switcher in the header that marks the newest release. A release's pages, src/assets and public/ come from its tag; site.yaml and the kit come from the default branch, so every version gets the current theme. Pre-releases and tags without the docs directory's src/content/docs are skipped.",
+      "description": "Publishes the docs of past releases next to the default branch's, which stay at the site root. Each selected minor version is served at <site>/vX.Y/ from its newest patch tag (vX.Y.Z), with a version switcher in the header that marks the newest release. A release's pages, src/assets and public/ come from its tag; site.yaml, the files it names and the kit come from the default branch, so every version gets the current theme and landing page. Pre-releases and tags without the docs directory's src/content/docs are skipped.",
       "type": "object",
       "additionalProperties": false,
       "properties": {

@@ -10,8 +10,9 @@ const both = logos.light && logos.light !== logos.dark;
 
 <Default />
 <p class="kit-footer">
-  {logos.dark && <img class:list={{ 'light:sl-hidden': both }} src={logos.dark.src} alt="" />}
-  {both && <img class="dark:sl-hidden" src={logos.light.src} alt="" />}
+  {/* Print uses the light palette, so it shows the light logo, as Starlight's SiteTitle does. */}
+  {logos.dark && <img class:list={{ 'light:sl-hidden print:hidden': both }} src={logos.dark.src} alt="" />}
+  {both && <img class="dark:sl-hidden print:block" src={logos.light.src} alt="" />}
   <span set:html={inline(site.footer)} />
 </p>
 

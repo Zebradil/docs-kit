@@ -62,7 +62,7 @@ export { collections } from '@zebradil/docs-kit/content';
 
 Build with `npm ci && npx astro build` from `docs/`. The site is served at `https://<owner>.github.io/<repo>/`, derived from `repo:` in `site.yaml`; with `domain:` set, it is served at `https://<domain>/`. [`packages/docs-kit/fixture/`](packages/docs-kit/fixture/) is a complete example.
 
-To give the site its own design, point `theme:` at a CSS file in the docs directory instead of a kit theme. It sets Starlight's `--sl-color-*` and `--sl-font*` tokens and `--kit-font-display` for headings, like the kit's [themes](packages/docs-kit/themes/), and can `@import` fonts from `@fontsource` packages in the project's own `package.json`:
+To give the site its own design, point `theme:` at a CSS file under the docs directory's `src/` instead of a kit theme; Starlight refuses one under `public/`. It sets Starlight's `--sl-color-*` and `--sl-font*` tokens and `--kit-font-display` for headings, like the kit's [themes](packages/docs-kit/themes/), and can `@import` fonts from `@fontsource` packages in the project's own `package.json`:
 
 ```yaml
 theme: ./src/theme.css
@@ -82,7 +82,7 @@ icon: ./src/assets/icon.svg
 footer: "sklad · MIT licensed"
 ```
 
-To add `meta` or `link` tags to every page, such as an Open Graph image, set `head:`:
+To add `meta` or `link` tags to every page, such as an Open Graph image, set `head:`. They are site-wide defaults: a page whose frontmatter sets a tag with the same `name` or `property` keeps its own.
 
 ```yaml
 head:
@@ -107,7 +107,7 @@ versions:
   pin: [v1.4]   # always, e.g. a long-term support line
 ```
 
-The default branch stays at the site root. Each selected minor version is rebuilt from its newest patch tag `vX.Y.Z` with the current kit at `/vX.Y/`, from the tag's `src/content/docs`, `src/assets` and `public/`, with `site.yaml` from the default branch. A version switcher appears in the header and marks the newest release, a banner on every other version, the default branch's included, links to the latest release, and release pages are kept out of search engines. Links between pages stay within a version only when they are relative. The workflow builds the versions only when it deploys; a release that no longer builds is skipped with a warning. To try it locally, run `npx astro build && npx --no-install docs-kit-versions` from `docs/` and serve `dist/`. See [ADR 0008](docs/adr/0008-versioned-docs-from-release-tags.md).
+The default branch stays at the site root. Each selected minor version is rebuilt from its newest patch tag `vX.Y.Z` with the current kit at `/vX.Y/`, from the tag's `src/content/docs`, `src/assets` and `public/`, with `site.yaml` and the files it names (theme, sections, logo, illustrations, icon) from the default branch. A version switcher appears in the header and marks the newest release, a banner on every other version, the default branch's included, links to the latest release, and release pages are kept out of search engines. Links between pages stay within a version only when they are relative. The workflow builds the versions only when it deploys; a release that no longer builds is skipped with a warning. To try it locally, run `npx astro build && npx --no-install docs-kit-versions` from `docs/` and serve `dist/`. See [ADR 0008](docs/adr/0008-versioned-docs-from-release-tags.md).
 
 For coding agents and LLMs, every site serves [`/llms.txt`](https://llmstxt.org), an index of all pages, and `/llms-full.txt`, all pages in one file. Each page's Markdown source is also served at its URL with `.md` appended (`/guides/configure/` → `/guides/configure.md`), with relative links made absolute. GitHub Pages cannot vary a response on the `Accept` header, so the `.md` URLs are the only Markdown route.
 
