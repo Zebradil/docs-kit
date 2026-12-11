@@ -68,11 +68,11 @@ To give the site its own design, point `theme:` at a CSS file under the docs dir
 theme: ./src/theme.css
 ```
 
-To add a landing section the kit's data-driven ones cannot show, write it as an Astro or MDX file and name it in `sections:` with the kit section it follows (`install`, `features`, `components` or `links`). The kit wraps it in a `<section>` and its `h2` looks like the kit's; outside the `h2` it gets no Markdown styling, so style it with theme tokens. Starlight's components, such as `Card` and `CardGrid`, work in it:
+To add a landing section the kit's data-driven ones cannot show, write it as an Astro or MDX file and name it in `sections:` with what it follows: `hero` (above the Install section), or the kit section `install`, `features`, `components` or `links`. The kit wraps it in a `<section>` and its `h2` looks like the kit's; outside the `h2` it gets no Markdown styling, so style it with theme tokens. Starlight's components, such as `Card` and `CardGrid`, work in it:
 
 ```yaml
 sections:
-  - { file: ./src/landing/ways-in.mdx, after: install }
+  - { file: ./src/landing/ways-in.mdx, after: hero }
 ```
 
 To show the project's icon above the hero title, set `icon:` to an SVG; to end every page with the logo and a line such as the license, set `footer:`:

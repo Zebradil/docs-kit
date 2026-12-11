@@ -131,7 +131,7 @@
       }
     },
     "install": {
-      "description": "Install methods in order of preference. The first one is shown on the landing hero with a copy button; all are listed below it.",
+      "description": "Install methods in order of preference, shown as tabs in the landing's Install section; the first tab is open by default.",
       "type": "array",
       "minItems": 1,
       "items": {
@@ -471,7 +471,12 @@
             "required": ["name", "body"],
             "properties": {
               "name": {
-                "description": "Name as users type it, shown as code.",
+                "description": "Name as users type it, shown as code. A name with a CLI reference page, such as 'sklad search' for reference/cli/sklad-search.md, links to that page.",
+                "type": "string",
+                "minLength": 1
+              },
+              "href": {
+                "description": "Link for the name, in place of its CLI reference page: a URL or a site path.",
                 "type": "string",
                 "minLength": 1
               },
@@ -512,8 +517,8 @@
             "pattern": "^\\./.+\\.(astro|mdx)$"
           },
           "after": {
-            "description": "The kit section it follows: 'install' (right below the hero), 'features', 'components' or 'links' (the end of the page). The position holds when that section is not shown.",
-            "enum": ["install", "features", "components", "links"]
+            "description": "What it follows: 'hero' (above the Install section), or the kit section 'install', 'features', 'components' or 'links' (the end of the page). The position holds when that section is not shown.",
+            "enum": ["hero", "install", "features", "components", "links"]
           }
         }
       }

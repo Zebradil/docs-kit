@@ -98,11 +98,14 @@ test('head takes meta and link tags without event handlers', () => {
 
 test("a project's sections are Astro or MDX files after a kit section", () => {
   const site = load('../examples/site.yaml');
-  site.sections = [{ file: './src/landing/a.mdx', after: 'install' }];
+  site.sections = [
+    { file: './src/landing/a.mdx', after: 'hero' },
+    { file: './src/landing/b.astro', after: 'install' },
+  ];
   assert.deepEqual(validateSite(site), []);
-  site.sections = [{ file: './src/landing/a.md', after: 'hero' }];
+  site.sections = [{ file: './src/landing/a.md', after: 'footer' }];
   assert.deepEqual(validateSite(site), [
     '/sections/0/file must match pattern "^\\./.+\\.(astro|mdx)$"',
-    '/sections/0/after must be one of: install, features, components, links',
+    '/sections/0/after must be one of: hero, install, features, components, links',
   ]);
 });
