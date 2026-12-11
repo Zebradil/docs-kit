@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.0](https://github.com/Zebradil/docs-kit/compare/v0.14.0...v0.15.0) (2026-12-11)
+
+
+### Features
+
+* link components to CLI reference, Install heading, hero anchor ([#100](https://github.com/Zebradil/docs-kit/issues/100)) ([c8f9653](https://github.com/Zebradil/docs-kit/commit/c8f9653c3b6c51bff72a397a5e7eeacbbcd39ddb))
+
 ## [0.14.0](https://github.com/Zebradil/docs-kit/compare/v0.13.0...v0.14.0) (2026-12-11)
 
 
