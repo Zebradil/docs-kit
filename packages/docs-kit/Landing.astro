@@ -11,6 +11,7 @@ import Tree from './Tree.astro';
 // The hero's text column is Starlight's: the eyebrow rides in the tagline slot and CSS moves it above the title.
 const lede = `<span class="kit-lede">${inline(site.description ?? site.tagline)}</span>`;
 const eyebrow = site.eyebrow ? `<span class="kit-eyebrow">${escape(site.eyebrow)}</span>` : '';
+const subtitle = site.subtitle ? `<span class="kit-subtitle">${inline(site.subtitle)}</span>` : '';
 
 // Illustrations are project content, inlined so they can follow the color scheme and animate.
 // Paths are relative to the docs directory, the working directory of a build.
@@ -47,7 +48,7 @@ const frontmatter = {
   template: 'splash' as const,
   hero: {
     title: escape(site.headline ?? site.name),
-    tagline: icon + eyebrow + lede,
+    tagline: icon + eyebrow + subtitle + lede,
     ...((art || flow) && { image: { html: art || flow } }),
     actions: [
       { text: 'Get started', link: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/getting-started/`, icon: 'right-arrow' },
@@ -171,6 +172,12 @@ const after = (where: string) => sections.filter((s) => s.after === where).map((
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--sl-color-text-accent);
+  }
+  .kit-subtitle {
+    font-size: clamp(var(--sl-text-lg), calc(0.25rem + 2vw), var(--sl-text-2xl));
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--sl-color-white);
   }
   .kit-lede {
     font-size: clamp(var(--sl-text-base), calc(0.0625rem + 2vw), var(--sl-text-xl));

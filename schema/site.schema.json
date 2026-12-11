@@ -24,6 +24,12 @@
       "minLength": 1,
       "maxLength": 80
     },
+    "subtitle": {
+      "description": "Line under the landing hero title, above the description, set larger than it: what the project is in a few words. Shown only when set; renders `inline code`.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
     "eyebrow": {
       "description": "Short label above the landing hero title, e.g. the project category.",
       "type": "string",
