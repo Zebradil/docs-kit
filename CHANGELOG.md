@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.15.1](https://github.com/Zebradil/docs-kit/compare/v0.15.0...v0.15.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @fontsource-variable/fraunces to v5.3.2 ([#109](https://github.com/Zebradil/docs-kit/issues/109)) ([489fd43](https://github.com/Zebradil/docs-kit/commit/489fd43a0315db8bf6a1d063dd3bc498fb52ff81))
+* **deps:** update dependency astro to v7.5.1 ([#107](https://github.com/Zebradil/docs-kit/issues/107)) ([adc197c](https://github.com/Zebradil/docs-kit/commit/adc197c00eec46502254bab6d640f90eacc920cb))
+
 ## [0.15.0](https://github.com/Zebradil/docs-kit/compare/v0.14.0...v0.15.0) (2026-12-11)
 
 
