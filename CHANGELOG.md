@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.15.1](https://github.com/Zebradil/docs-kit/compare/v0.15.0...v0.15.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @astrojs/starlight to v0.43.4 ([#106](https://github.com/Zebradil/docs-kit/issues/106)) ([f48c981](https://github.com/Zebradil/docs-kit/commit/f48c981854c33489c2e262abbc112d4ceb7d90d1))
+* **deps:** update dependency @fontsource-variable/fraunces to v5.3.2 ([#109](https://github.com/Zebradil/docs-kit/issues/109)) ([489fd43](https://github.com/Zebradil/docs-kit/commit/489fd43a0315db8bf6a1d063dd3bc498fb52ff81))
+* **deps:** update dependency ajv to v8.21.0 ([#121](https://github.com/Zebradil/docs-kit/issues/121)) ([a7541db](https://github.com/Zebradil/docs-kit/commit/a7541dbec01a13b27f590b4f60f0579dbcf16676))
+* **deps:** update dependency astro to v7.5.1 ([#107](https://github.com/Zebradil/docs-kit/issues/107)) ([adc197c](https://github.com/Zebradil/docs-kit/commit/adc197c00eec46502254bab6d640f90eacc920cb))
+* **deps:** update dependency astro to v7.5.2 ([#113](https://github.com/Zebradil/docs-kit/issues/113)) ([c7bc032](https://github.com/Zebradil/docs-kit/commit/c7bc032633715316615f86a6be16d45b37c0f636))
+* **deps:** update dependency astro to v7.5.3 ([#115](https://github.com/Zebradil/docs-kit/issues/115)) ([4aef059](https://github.com/Zebradil/docs-kit/commit/4aef05955ff87bd4fcaab232265148926fae17cd))
+* **deps:** update dependency astro to v7.5.4 ([#122](https://github.com/Zebradil/docs-kit/issues/122)) ([4305376](https://github.com/Zebradil/docs-kit/commit/4305376836309cd863138add62a07aab79acec96))
+* **deps:** update dependency astro to v7.5.5 ([#123](https://github.com/Zebradil/docs-kit/issues/123)) ([7acd9b6](https://github.com/Zebradil/docs-kit/commit/7acd9b60ca83cc55ecbc545a790c43a06d7436b6))
+
 ## [0.15.0](https://github.com/Zebradil/docs-kit/compare/v0.14.0...v0.15.0) (2026-12-11)
 
 
